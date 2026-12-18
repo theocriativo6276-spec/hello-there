@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The game is built on three.js with the `3d-game` skill. Before any change to the game, its rendering or its performance, small fixes included, read that skill when it is in your skill list. Why: flicker, freezes and lag in a three.js scene have causes that the obvious fix misses.
+- Game rules live in `src/game/sim/` as plain TypeScript (no React, no three.js) and tracks are generated from a seed. Why: the same seed must give every player the same track, and rules stay unit-testable.
+- Per-frame state lives in `src/game/runtime.ts`; zustand (`src/game/store.ts`) holds only what the UI switches on. One stepper (`src/game/scene/Stepper.tsx`) advances the game. Why: React state in the frame loop re-renders 60 times a second.
